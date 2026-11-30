@@ -1,5 +1,5 @@
 /*
-Hoisting is a JavaScript mechanism where variable, function, and class declarations are allocated memory during the compile phase, making them accessible before they are formally declared in the code.Crucially, only declarations are hoisted, not initializations or assignments.
+Hoisting is a JavaScript mechanism where variable, function, and class declarations are allocated memory during the compile phase, making them accessible before they are formally declared in the code. Crucially, only declarations are hoisted, not initializations or assignments.
 */
 
 /*
