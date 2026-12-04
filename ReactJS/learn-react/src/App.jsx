@@ -2,14 +2,27 @@ import './App.css'
 import Card from './components/Card';
 import Item from './components/Item';
 import ChildrenProps from './components/ChildrenProps';
+import { useState, Suspense, lazy } from 'react';
+import Loading from './components/Loading';
+
+function delayForDemo(promise) {
+  return new Promise(resolve => {
+    setTimeout(resolve, 3000);
+  }).then(() => promise);
+}
+
+const LazyItem = lazy(() => delayForDemo(import('./components/Item')));
 
 function App() {
+
 
   const products = [
     { productName: "Macbook", productPrice: "$12" },
     { productName: "Iphone", productPrice: "$15" },
     { productName: "Ipad", productPrice: "$20" },
   ];
+
+  const [showPreview, setshowPrevew] = useState(false);
 
   const produdctName = "Macbook";
   const productDescription = "m4 chip"
@@ -72,6 +85,14 @@ function App() {
       <br />{showProductPrice && productPrice}
 
       {products.map((product) => <Card productName={product.productName} productPrice={product.productPrice} />)}
+
+      <input type="checkbox" onChange={(e) => setshowPrevew(e.target.checked)} checked={showPreview} />
+      <hr />
+
+      {showPreview && <Suspense fallback={<Loading />} >
+        <h2>Preview</h2>
+        <LazyItem itemName="Laptop" itemDescription="This works fine. " />
+      </Suspense>}
 
     </>
   )
