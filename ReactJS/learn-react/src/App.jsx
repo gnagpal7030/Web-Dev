@@ -2,10 +2,10 @@ import './App.css'
 import Card from './components/Card';
 import Item from './components/Item';
 import ChildrenProps from './components/ChildrenProps';
-import { useState, Suspense, lazy } from 'react';
+import { useState, Suspense, lazy, useRef, useReducer, useMemo } from 'react';
 import Loading from './components/Loading';
 
-function delayForDemo(promise) {
+async function asyncdelayForDemo(promise) {
   return new Promise(resolve => {
     setTimeout(resolve, 3000);
   }).then(() => promise);
@@ -24,11 +24,43 @@ function App() {
 
   const [showPreview, setshowPrevew] = useState(false);
 
+  const initialState = { count: 0 };
+
+  function reducer(state, action) {
+    switch (action.type) {
+      case 'increment':
+        return { count: state.count + 1 };
+      case 'decrement':
+        return { count: state.count - 1 };
+      case 'reset':
+        return initialState;
+      default:
+        throw new Error('Unknown action');
+    }
+  }
+
+  const [state, dispatch] = useReducer(reducer, initialState);
+
   const produdctName = "Macbook";
   const productDescription = "m4 chip"
   const myRedClass = "red-color";
   const showProductPrice = true;
   const productPrice = "$12";
+  const inputRef = useRef(null);
+
+  const handleFocus = () => {
+    // Access the actual DOM node via .current
+    inputRef.current.focus();
+  };
+
+  function computeExpensiveValue(a, b) {
+    return a + b; // Mock heavy expensive operation
+  }
+
+  let a = 10, b = 20;
+  const cachedValue = useMemo(() => {
+    return computeExpensiveValue(a, b);
+  }, [a, b]);
 
   const triggerAlert = () => {
     alert("You clicked the button");
@@ -84,7 +116,7 @@ function App() {
       {/* Another way to use && operator */}
       <br />{showProductPrice && productPrice}
 
-      {products.map((product) => <Card productName={product.productName} productPrice={product.productPrice} />)}
+      {products.map((product, index) => <Card key={index} productName={product.productName} productPrice={product.productPrice} />)}
 
       <input type="checkbox" onChange={(e) => setshowPrevew(e.target.checked)} checked={showPreview} />
       <hr />
@@ -94,6 +126,15 @@ function App() {
         <LazyItem itemName="Laptop" itemDescription="This works fine. " />
       </Suspense>}
 
+      <input type="text" ref={inputRef} />
+      <button onClick={handleFocus}>Focus Input</button>
+
+      <div>
+        <p>Count: {state.count}</p>
+        <button onClick={() => dispatch({ type: 'increment' })}>+</button>
+        <button onClick={() => dispatch({ type: 'decrement' })}>-</button>
+        <button onClick={() => dispatch({ type: 'reset' })}>Reset</button>
+      </div>
     </>
   )
 }

@@ -5,6 +5,7 @@ export default function QuoteGenerator() {
         quote: "Loading inspiration...",
         author: "",
     });
+
     const [loading, setLoading] = useState(true);
     const [copied, setCopied] = useState(false);
 
@@ -13,7 +14,9 @@ export default function QuoteGenerator() {
         setCopied(false);
         try {
             const response = await fetch("/api/random");
-            if (!response.ok) throw new Error("Failed to fetch quote");
+            if (!response.ok) {
+                throw new Error("Failed to fetch quote");
+            }
             const data = await response.json();
             setQuoteData({ quote: data[0].q, author: data[0].a });
         } catch (error) {

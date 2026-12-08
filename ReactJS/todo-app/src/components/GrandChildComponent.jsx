@@ -5,7 +5,7 @@ const GrandChildComponent = ({ dataNeededByGrandChild }) => {
     const myData = useContext(MyContext);
     return (
         <>
-            <div>{dataNeededByGrandChild ? dataNeededByGrandChild : "No data from props"}</div>
+            {/* <div>{dataNeededByGrandChild ? dataNeededByGrandChild : "No data from props"}</div> */}
             <div>{myData}</div>
         </>
     )

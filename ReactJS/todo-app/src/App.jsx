@@ -14,7 +14,7 @@ function App() {
 
   const [todosDB, setTodosDB] = useState([]);
   const [currentTODO, setCurrentTODO] = useState({ todoName: '', isDone: false });
-  const [myCar, setMyCar] = useState("Volvo");
+  const [myCar, setMyCar] = useState("Fiat");
 
   // Forms Code
   const [name, setName] = useState('');
@@ -33,17 +33,31 @@ function App() {
     const target = e.target;
     const value = target.type === 'checkbox' ? target.checked : target.value;
     setInputs(values => ({ ...values, [target.name]: value }))
+    /*
+    
+    {
+      name : "Gaurav",
+      tomato : true,
+      onion : false
+    }
+
+    */
   }
 
   const handleSubmitOther = (event) => {
     let fillings = '';
-    if (inputs.tomato) fillings += 'tomato';
+
+    if (inputs.tomato) {
+      fillings += 'tomato'
+    };
+
     if (inputs.onion) {
       if (inputs.tomato) {
         fillings += ' and ';
       }
       fillings += 'onion';
     }
+
     if (fillings == '') {
       fillings = 'no fillings';
     }
@@ -139,7 +153,7 @@ function App() {
           </label>
           <p>Current value: {name}</p>
 
-          <input type="submit" />
+          <input type="submit" className='border-2 p-2 rounded-2xl border-amber-50' />
 
           <label>Write here:
             <textarea
@@ -199,7 +213,7 @@ function App() {
       </section> */}
 
       {/* Fix using context */}
-      <MyContext value="mock-data">
+      <MyContext>
         <ParentComponent />
       </MyContext>
     </>
