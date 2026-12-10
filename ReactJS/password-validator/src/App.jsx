@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import PasswordValidator from "../PasswordValidator";
 
 export default function App() {

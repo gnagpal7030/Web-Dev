@@ -6,19 +6,27 @@ export default function PasswordValidator({ onPasswordChange }) {
     const [showPassword, setShowPassword] = useState(false);
 
     // Define validation rules
-    const requirements = useMemo(
-        () => [
-            { id: 1, text: "At least 8 characters", met: password.length >= 8 },
-            { id: 2, text: "At least 1 uppercase letter", met: /[A-Z]/.test(password) },
-            { id: 3, text: "At least 1 lowercase letter", met: /[a-z]/.test(password) },
-            { id: 4, text: "At least 1 number", met: /[0-9]/.test(password) },
-            { id: 5, text: "At least 1 special character (!@#$%^&*)", met: /[^A-Za-z0-9]/.test(password) },
-        ],
-        [password]
-    );
+    const PASSWORD_RULES = [
+        { id: 1, text: "At least 8 characters", test: (v) => v.length >= 8 },
+        { id: 2, text: "At least 1 uppercase letter", test: (v) => /[A-Z]/.test(v) },
+        { id: 3, text: "At least 1 lowercase letter", test: (v) => /[a-z]/.test(v) },
+        { id: 4, text: "At least 1 number", test: (v) => /[0-9]/.test(v) },
+        { id: 5, text: "At least 1 special character (!@#$%^&*)", test: (v) => /[^A-Za-z0-9]/.test(v) },
+    ];
+
+    const evaluatePassword = (val) =>
+        PASSWORD_RULES.map((rule) => ({
+            id: rule.id,
+            text: rule.text,
+            met: rule.test(val),
+        }));
+
+    const requirements = useMemo(() => evaluatePassword(password), [password]);
 
     // Calculate overall strength score (0 to 5)
-    const strengthScore = requirements.filter((req) => req.met).length;
+    let matchedRequirements = requirements.filter((req) => req.met);
+    let strengthScore = matchedRequirements.length;
+    // const strengthScore = requirements.filter((req) => req.met).length;
 
     const getStrengthMeta = () => {
         if (password.length === 0) return { label: "", color: "bg-gray-200", textColor: "text-gray-500" };
@@ -29,14 +37,17 @@ export default function PasswordValidator({ onPasswordChange }) {
 
     const { label, color, textColor } = getStrengthMeta();
 
+
     const handleChange = (e) => {
         const val = e.target.value;
         setPassword(val);
-        if (onPasswordChange) {
-            onPasswordChange(val, strengthScore === requirements.length);
-        }
-    };
 
+        const latestEvaluated = evaluatePassword(val);
+        const strengthScore = latestEvaluated.filter((req) => req.met).length; // 0 to 5
+        const isStrong = strengthScore === latestEvaluated.length;
+
+        onPasswordChange(val, isStrong, strengthScore);
+    };
     return (
         <div className="w-full max-w-md mx-auto p-6 bg-white rounded-xl shadow-md border border-gray-100">
             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
