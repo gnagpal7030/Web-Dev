@@ -1,0 +1,346 @@
+.App {
+  text-align: center;
+}
+
+body {
+  margin: 1rem;
+}
+
+.searchBar {
+  display: flex;
+  justify-content: center;
+}
+
+.searchBar input[type=text]:focus {
+  background-color: white;
+  border-color: transparent;
+  outline: none;
+  border-bottom: 2px solid black;
+}
+
+.searchBar input[type=text]:active {
+  background-color: white;
+  outline: none;
+  border-color: transparent;
+  border-bottom: 2px solid black;
+}
+
+.searchBar input[type=text] {
+  border-color: transparent;
+  width: 25%;
+  border-bottom: 2px solid black;
+  font-size: 1.2rem;
+}
+
+.searchBar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8.5rem;
+  padding: 0.2rem 2rem;
+  background: black;
+  color: white;
+  border: 2px solid black;
+  font-weight: bold;
+}
+
+.searchBar button:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.search-spinner {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.5rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: search-spin 0.7s linear infinite;
+}
+
+.search-error {
+  text-align: center;
+}
+
+@keyframes search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.movies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: space-around;
+}
+
+.movie {
+  margin: 1rem 0.7rem;
+  border: 1px solid black;
+}
+
+.movie img {
+  width: 220px;
+  height: 350px;
+}
+
+.movie-title {
+  /* border: 1px solid black; */
+  width: 220px;
+}
+
+.movie-title p {
+  font-weight: bold;
+
+}
+
+.movie-detailsBtn {
+  padding: 0.5rem 2rem;
+  font-size: 0.8rem;
+  font-weight: bolder;
+  transition: .5s;
+  background-color: white;
+  color: black;
+  border-radius: 5px;
+  border: 1px solid black;
+}
+
+.movie-detailsBtn:hover {
+  background-color: black;
+  color: white;
+  border: 1px solid black;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+.modal-main {
+  position: fixed;
+  background: white;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.25rem;
+  width: min(760px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.display-block {
+  display: block;
+}
+
+.display-none {
+  display: none;
+}
+
+.modal-body {
+  display: flex;
+  justify-content: center;
+}
+
+.modal-info {
+  min-width: 0;
+  padding: 0 2.5rem 0 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.modal-info h2 {
+  margin-top: 0;
+}
+
+.modal-img {
+  width: 100%;
+}
+
+.modal-img img {
+  display: block;
+  width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+  border: 2px solid black;
+}
+
+.modal-closebtn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: .5s;
+  background-color: white;
+  color: black;
+  border-radius: 5px;
+  border: 1px solid black;
+}
+
+.modal-closebtn:hover {
+  background-color: black;
+  color: white;
+  border: 1px solid black;
+}
+
+.pages {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  /* flex-wrap: wrap; */
+}
+
+.pages b {
+  border-radius: 5px;
+  border: 1px solid black;
+  padding: 1.5rem;
+  margin: 0.5rem;
+  transition: .5s;
+}
+
+.pages b:hover {
+  background-color: black;
+  color: white;
+}
+
+.actualPage {
+  font-size: 1.5rem;
+  background-color: black;
+  color: white;
+}
+
+
+@media only screen and (max-width: 675px) {
+  .movie {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* align-content: space-around; */
+    margin: 1rem 0.5rem;
+    border: 1px solid black;
+    height: 320px;
+  }
+
+  .movie img {
+    width: 140px;
+    height: 210px;
+  }
+
+  .movie-title {
+    font-size: 0.8rem;
+    width: 140px;
+    height: 70px;
+  }
+
+  .movie-detailsBtn {
+    width: 100%;
+    height: auto;
+    font-size: 0.8rem;
+    font-weight: bolder;
+  }
+
+  .modal-body {
+    min-width: 0;
+  }
+
+  .modal-main {
+    grid-template-columns: minmax(90px, 28%) minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .modal-info {
+    padding-right: 2.25rem;
+    font-size: 0.8rem;
+  }
+
+  .modal-img img {
+    max-height: 240px;
+  }
+
+  .modal-closebtn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .modal-closebtn:hover {
+    background-color: black;
+    color: white;
+    border: 1px solid black;
+  }
+
+}
+
+@media only screen and (min-width: 676px) and (max-width: 768px) {
+  .searchBar {
+    display: flex;
+    justify-content: center;
+  }
+
+  .searchBar input[type=text] {
+    width: 50%;
+    height: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .searchBar button {
+    padding: 0rem 2rem;
+    font-weight: bold;
+    font-size: 1.4rem;
+  }
+
+  .movie img {
+    width: 180px;
+    height: 250px;
+  }
+
+  .movie-title {
+    font-size: 0.8rem;
+    width: 180px;
+    height: 65px;
+  }
+
+  .movie-detailsBtn {
+    width: 100%;
+    height: auto;
+    font-size: 0.8rem;
+    font-weight: bolder;
+    margin-top: 0.5rem;
+  }
+
+  .pages {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    /* flex-wrap: wrap; */
+  }
+
+  .pages b {
+    border-radius: 5px;
+    border: 1px solid black;
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+
+  .pages b:hover {
+    background-color: white;
+    color: black;
+  }
+
+  .actualPage {
+    font-size: 1rem;
+    background-color: black;
+    color: white;
+  }
+}
