@@ -11,7 +11,7 @@ async function asyncdelayForDemo(promise) {
   }).then(() => promise);
 }
 
-const LazyItem = lazy(() => delayForDemo(import('./components/Item')));
+const LazyItem = lazy(() => asyncdelayForDemo(import('./components/Item')));
 
 function App() {
 
